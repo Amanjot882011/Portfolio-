@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amanjot Singh — Portfolio</title>
+  <!-- Load Inter font for clean UI typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            script: ['Dancing Script', 'cursive'],
+          },
+          maxWidth: {
+            'pill': '920px',
+          },
+          boxShadow: {
+            'pill-surface': [
+              '0 18px 40px -14px rgba(15, 23, 42, 0.14)',
+              '0 4px 12px -2px rgba(15, 23, 42, 0.06)',
+              'inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.92)',
+              'inset 0 -1.5px 2px 0 rgba(148, 163, 184, 0.22)'
+            ].join(', '),
+            'brand-bevel': [
+              '0 4px 10px -2px rgba(15, 23, 42, 0.12)',
+              '0 1px 2px rgba(15, 23, 42, 0.08)',
+              'inset 0 1px 1px rgba(255, 255, 255, 0.95)',
+              'inset 0 -1px 1.5px rgba(148, 163, 184, 0.35)'
+            ].join(', '),
+            'cta-matte': [
+              '0 8px 18px -6px rgba(20, 20, 22, 0.45)',
+              'inset 0 1px 0.5px rgba(255, 255, 255, 0.26)',
+              'inset 0 -1px 1px rgba(0, 0, 0, 0.45)'
+            ].join(', '),
+            'drawer-panel': [
+              '0 20px 38px -16px rgba(15, 23, 42, 0.18)',
+              'inset 0 1px 0 rgba(255, 255, 255, 0.85)'
+            ].join(', '),
+            'hero-glass': [
+              '0 28px 70px -22px rgba(15, 23, 42, 0.24)',
+              '0 8px 24px -8px rgba(15, 23, 42, 0.12)',
+              'inset 0 1.5px 1px rgba(255, 255, 255, 0.82)',
+              'inset 0 -1px 2px rgba(148, 163, 184, 0.22)'
+            ].join(', '),
+            'btn-bevel': [
+              '0 10px 20px -8px rgba(17, 24, 39, 0.45)',
+              'inset 0 1px 0.5px rgba(255, 255, 255, 0.24)',
+              'inset 0 -1.5px 1.5px rgba(0, 0, 0, 0.55)'
+            ].join(', ')
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Fine-art painted canvas backdrop with fixed/parallax support */
+    .editorial-canvas {
+      background-color: #eceae4;
+      background-image:
+        radial-gradient(ellipse 78% 58% at 14% 18%, rgba(124, 148, 174, 0.34), transparent 62%),
+        radial-gradient(ellipse 62% 52% at 86% 24%, rgba(198, 164, 92, 0.26), transparent 60%),
+        radial-gradient(ellipse 70% 65% at 52% 84%, rgba(112, 136, 160, 0.28), transparent 65%),
+        linear-gradient(135deg, rgba(255, 253, 248, 0.72) 0%, rgba(235, 236, 238, 0.55) 52%, rgba(226, 220, 206, 0.65) 100%);
+      background-attachment: fixed;
+    }
+
+    /* Subtle brush-stroke texture & fine speckles via SVG data URI */
+    .editorial-canvas::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cpath d='M18 76 Q110 42 214 82 T344 68' fill='none' stroke='%236b8299' stroke-width='18' stroke-linecap='round' opacity='0.14'/%3E%3Cpath d='M-12 225 Q95 190 198 238 T372 212' fill='none' stroke='%23b58c3a' stroke-width='14' stroke-linecap='round' opacity='0.12'/%3E%3Ccircle cx='54' cy='132' r='1.3' fill='%23334155' opacity='0.28'/%3E%3Ccircle cx='286' cy='112' r='1.6' fill='%23785c24' opacity='0.25'/%3E%3Ccircle cx='172' cy='294' r='1.2' fill='%23334155' opacity='0.22'/%3E%3Ccircle cx='318' cy='302' r='1.4' fill='%23475569' opacity='0.24'/%3E%3Ccircle cx='118' cy='48' r='1' fill='%231e293b' opacity='0.2'/%3E%3C/svg%3E");
+      background-size: 360px 360px;
+      transform: translate3d(0, var(--canvas-parallax, 0px), 0);
+      will-change: transform;
+    }
+
+    /* Ghosted mirrored reflection beneath display name */
+    .name-reflection {
+      transform: scaleY(-1);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(17, 24, 39, 0.34) 0%, rgba(17, 24, 39, 0.08) 55%, transparent 100%);
+      mask-image: linear-gradient(to bottom, rgba(17, 24, 39, 0.34) 0%, rgba(17, 24, 39, 0.08) 55%, transparent 100%);
+    }
+
+    /* Soft cutout mask for 1000488796.png so the baked-in checkerboard fades cleanly */
+    .badge-cutout-mask {
+      -webkit-mask-image:
+        radial-gradient(ellipse 47% 49% at 50% 50%, #000 68%, rgba(0, 0, 0, 0.45) 86%, transparent 100%),
+        radial-gradient(ellipse 42% 16% at 50% 85%, #000 72%, transparent 100%);
+      mask-image:
+        radial-gradient(ellipse 47% 49% at 50% 50%, #000 68%, rgba(0, 0, 0, 0.45) 86%, transparent 100%),
+        radial-gradient(ellipse 42% 16% at 50% 85%, #000 72%, transparent 100%);
+      -webkit-mask-composite: source-over;
+      mask-composite: add;
+      filter: drop-shadow(0 22px 36px rgba(15, 23, 42, 0.18)) drop-shadow(0 6px 14px rgba(198, 164, 92, 0.18));
+    }
+
+    /* Editorial dark theme overrides scoped to the hero section */
+    .editorial-hero-dark .editorial-hero-card {
+      background-color: rgba(18, 22, 28, 0.68);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+    }
+    .editorial-hero-dark .editorial-top-bar {
+      background-color: rgba(18, 22, 28, 0.56);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+    .editorial-hero-dark .editorial-muted {
+      color: #cbd5e1;
+    }
+    .editorial-hero-dark .editorial-reflection-color {
+      color: rgba(248, 250, 252, 0.55);
+    }
+
+    /* Project filter pill active state */
+    .project-filter-pill.is-active {
+      background-color: #141416;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 18px -6px rgba(20, 20, 22, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
+    }
+
+    /* Iridescent frosted glass frame for Amanjot Singh's Contact section */
+    .iridescent-contact-frame {
+      background:
+        linear-gradient(135deg, rgba(248, 246, 255, 0.78) 0%, rgba(255, 251, 242, 0.72) 48%, rgba(238, 242, 255, 0.8) 100%);
+      box-shadow:
+        0 26px 64px -22px rgba(15, 23, 42, 0.22),
+        0 0 0 1px rgba(255, 255, 255, 0.88),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -1px 2px rgba(196, 181, 253, 0.28);
+    }
+
+    .recessed-glass-slot {
+      background: rgba(255, 255, 255, 0.56);
+      box-shadow:
+        inset 0 2px 6px rgba(15, 23, 42, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .contact-scope-pill.is-active,
+    .contact-topic-slot.is-selected {
+      background: linear-gradient(135deg, #18181b 0%, #2c2738 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 18px -6px rgba(24, 24, 27, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.28);
+    }
+  </style>
+</head>
+<body id="top" class="min-h-screen w-full overflow-x-hidden font-sans text-[#111827] antialiased selection:bg-[#141416] selection:text-white"
+      style="background: radial-gradient(circle at 50% 18%, #f3f4f6 0%, #eceef1 48%, #e5e7eb 100%);">
+
+  <!-- Subtle ambient light orbs to showcase frosted glass refraction -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-white/70 blur-3xl"></div>
+    <div class="absolute top-20 right-1/4 h-80 w-80 rounded-full bg-slate-300/35 blur-3xl"></div>
+  </div>
+
+  <!-- Floating Navbar Wrapper -->
+  <header class="relative z-40 mx-auto w-full px-4 pt-6 sm:px-6 sm:pt-8">
+    <nav aria-label="Primary Navigation"
+         class="relative mx-auto flex w-full max-w-pill items-center justify-between rounded-full border border-white/80 bg-[#f8f9fb]/75 px-3 py-2.5 shadow-pill-surface backdrop-blur-xl transition-all duration-300 sm:px-5 sm:py-3">
+
+      <!-- Left: Tactile squircle/rounded-diamond icon + Amanjot Singh wordmark -->
+      <a href="#editorial-hero-section"
+         class="group flex shrink-0 items-center gap-3 rounded-full py-1 pr-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141416]/30">
+        <span class="relative flex h-9 w-9 items-center justify-center rounded-[12px] border border-white/90 bg-gradient-to-b from-white via-[#f3f4f6] to-[#e2e5ea] shadow-brand-bevel transition-transform duration-200 group-hover:scale-[1.03] group-active:scale-95">
+          <!-- Inner rounded diamond dot -->
+          <svg class="h-3.5 w-3.5 text-[#141416] transition-transform duration-300 group-hover:rotate-45"
+               viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="8" y="1.2" width="9.6" height="9.6" rx="2.4" transform="rotate(45 8 1.2)" />
+          </svg>
+        </span>
+        <span class="text-[16px] font-semibold tracking-[-0.02em] text-[#111827]">
+          Amanjot Singh
+        </span>
+      </a>
+
+      <!-- Center: Navigation links (Desktop) -->
+      <ul class="hidden items-center gap-7 md:flex lg:gap-9">
+        <li>
+          <a href="#editorial-hero-section"
+             data-nav-link
+             class="nav-link relative rounded-full px-1 py-1 text-[14px] font-medium text-[#111827] transition-colors duration-200 hover:text-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141416]/25">
+            Hero
+          </a>
+        </li>
+        <li>
+          <a href="#work"
+             data-nav-link
+             class="nav-link relative rounded-full px-1 py-1 text-[14px] font-medium text-[#6b7280] transition-colors duration-200 hover:text-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141416]/25">
+            Projects
+          </a>
+        </li>
+        <li>
+          <a href="#about"
+             data-nav-link
+             class="nav-link relative rounded-full px-1 py-1 text-[14px] font-medium text-[#6b7280] transition-colors duration-200 hover:text-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141416]/25">
+            About
+          </a>
+        </li>
+        <li>
+          <a href="#contact"
+             data-nav-link
+             class="nav-link relative rounded-full px-1 py-1 text-[14px] font-medium text-[#6b7280] transition-colors duration-200 hover:text-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141416]/25">
+            Contact
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right: GitHub CTA + Mobile Menu Toggle -->
+      <div class="flex shrink-0 items-center gap-2">
+        <a id="cta-github-nav"
+           href="https://github.com/Amanjot882011/Portfolio-"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="group relative inline-flex items-center justify-center gap-1.5 rounded-full bg-[#141416] px-4 py-2 text-[13.5px] font-medium tracking-[-0.01em] text-white shadow-cta-matte transition-all duration-200 hover:bg-[#1f1f23] hover:shadow-[0_10px_22px_-6px_rgba(20,20,22,0.52),inset_0_1px_0.5px_rgba(255,255,255,0.32)] active:scale-[0.97] active:bg-[#0d0d0f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141416]/40 sm:px-5 sm:py-2.5 sm:text-[14px]">
+          <span>GitHub</span>
+          <span aria-hidden="true" class="text-xs opacity-80">↗</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="mobile-drawer"
+                aria-label="Toggle navigation menu"
+                class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/80 bg-white/60 text-[#111827] shadow-sm backdrop-blur-md transition-all duration-200 hover:bg-white/90 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141416]/30 md:hidden">
+          <!-- Hamburger Icon -->
+          <svg id="icon-menu" class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M3.5 6h13M3.5 10h13M3.5 14h13" />
+          </svg>
+          <!-- Close Icon -->
+          <svg id="icon-close" class="hidden h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M5 5l10 10M15 5L5 15" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Collapsible Mobile Drawer (anchored neatly beneath the pill) -->
+      <div id="mobile-drawer"
+           class="pointer-events-none absolute left-0 right-0 top-[calc(100%+10px)] origin-top scale-95 rounded-[28px] border border-white/85 bg-[#f8f9fb]/90 p-3 opacity-0 shadow-drawer-panel backdrop-blur-xl transition-all duration-200 md:hidden"
+           role="region"
+           aria-label="Mobile Navigation">
+        <ul class="flex flex-col gap-1">
+          <li>
+            <a href="#editorial-hero-section"
+               data-nav-link
+               class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium text-[#111827] transition-colors hover:bg-white/75 hover:text-[#111827]">
+              <span>Hero</span>
+              <span class="text-xs text-[#9ca3af]">01</span>
+            </a>
+          </li>
+          <li>
+            <a href="#work"
+               data-nav-link
+               class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium text-[#6b7280] transition-colors hover:bg-white/75 hover:text-[#111827]">
+              <span>Projects</span>
+              <span class="text-xs text-[#9ca3af]">02</span>
+            </a>
+          </li>
+          <li>
+            <a href="#about"
+               data-nav-link
+               class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium text-[#6b7280] transition-colors hover:bg-white/75 hover:text-[#111827]">
+              <span>About</span>
+              <span class="text-xs text-[#9ca3af]">03</span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact"
+               data-nav-link
+               class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium text-[#6b7280] transition-colors hover:bg-white/75 hover:text-[#111827]">
+              <span>Contact</span>
+              <span class="text-xs text-[#9ca3af]">04</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Minimal Toast Feedback (replaces alert/confirm) -->
+  <div id="toast-feedback"
+       role="status"
+       aria-live="polite"
+       class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full border border-white/80 bg-[#141416] px-5 py-2.5 text-[13px] font-medium text-white opacity-0 shadow-lg transition-all duration-300">
+    Portfolio ready.
+  </div>
+
+  <!-- Main Portfolio Stage -->
+  <main class="relative z-10 mx-auto w-full max-w-6xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14">
+    <!-- Editorial Glassmorphic Hero Wrapper -->
+    <section id="editorial-hero-section"
+             aria-label="Editorial Portfolio Hero"
+             class="editorial-canvas relative overflow-hidden rounded-[28px] border border-white/75 p-4 shadow-xl sm:p-7 lg:p-9">
+
+      <!-- Minimal Top Header Bar above the Hero Card -->
+      <div class="editorial-top-bar relative z-20 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/75 bg-white/55 px-4 py-2.5 backdrop-blur-md transition-colors duration-300 sm:px-5">
+        <!-- Left: Handwritten cursive signature wordmark -->
+        <a href="#editorial-hero-section"
+           class="font-script text-[26px] font-bold leading-none tracking-tight text-[#111827] transition-opacity hover:opacity-80 sm:text-[30px]">
+          Amanjot Singh
+        </a>
+
+        <!-- Right: Compact dark circular GitHub link, email copy, theme toggle, and quick menu -->
+        <div class="flex items-center gap-2">
+          <a href="https://github.com/Amanjot882011/Portfolio-"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="GitHub Repository"
+             class="flex h-8 w-8 items-center justify-center rounded-full bg-[#141416] text-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#27272c] active:scale-95">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.95.68 1.92 0 1.38-.01 2.5-.01 2.84 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2z" />
+            </svg>
+          </a>
+          <a href="mailto:amanjotsingh201188@gmail.com"
+             aria-label="Email Amanjot Singh"
+             class="flex h-8 w-8 items-center justify-center rounded-full bg-[#141416] text-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#27272c] active:scale-95">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M3 7l9 6 9-6" />
+            </svg>
+          </a>
+          <button id="hero-copy-email"
+                  type="button"
+                  aria-label="Copy email address"
+                  class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#141416] text-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#27272c] active:scale-95">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+          </button>
+
+          <!-- Theme toggle icon -->
+          <button id="hero-theme-toggle"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Toggle hero glass theme"
+                  class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#141416] text-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#27272c] active:scale-95">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Menu icon -->
+          <a id="hero-quick-menu"
+             href="#work"
+             aria-label="Jump to projects"
+             class="flex h-8 w-8 items-center justify-center rounded-full bg-[#141416] text-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#27272c] active:scale-95">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Frosted Glassmorphic Hero Card (2-column split on desktop, stacked on mobile) -->
+      <div class="editorial-hero-card relative z-10 grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[20px] border border-white/80 bg-white/62 p-6 shadow-hero-glass backdrop-blur-xl transition-colors duration-300 sm:p-9 lg:grid-cols-12 lg:gap-10 lg:p-11">
+
+        <!-- Left Column: Identity, Short Bio, Location Line & Primary CTAs -->
+        <div class="flex flex-col items-start text-left lg:col-span-7">
+          <!-- Uppercase Display Name + Mirrored Ghost Reflection -->
+          <div class="w-full select-none">
+            <h1 class="font-display text-4xl font-bold uppercase leading-[0.96] tracking-[0.04em] text-[#111827] sm:text-5xl lg:text-[56px]">
+              Amanjot Singh
+            </h1>
+            <div aria-hidden="true"
+                 class="editorial-reflection-color name-reflection font-display text-4xl font-bold uppercase leading-[0.96] tracking-[0.04em] text-[#111827]/40 sm:text-5xl lg:text-[56px]">
+              Amanjot Singh
+            </div>
+          </div>
+
+          <!-- Short Bio covering web, Android, tools, and game development -->
+          <p class="editorial-muted mt-4 max-w-xl text-[15px] font-medium leading-relaxed text-[#1f2937] sm:text-[17px]">
+            Independent developer from Guhla Cheeka, Kaithal, Haryana, building practical web apps, Android experiences, developer tools, and games with a focus on clean UI and fast execution.
+          </p>
+
+          <!-- Location & Timezone Line -->
+          <p class="editorial-muted mt-3 text-xs font-medium tracking-wide text-[#4b5563] sm:text-[13px]">
+            Base: <span class="font-semibold text-[#2563eb]">Guhla Cheeka, Kaithal, Haryana, India</span> (IST)
+          </p>
+
+          <!-- Two Primary Pill CTA Buttons pointing to Projects (#work) and Contact (#contact) -->
+          <div class="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <a id="cta-view-projects"
+               href="#work"
+               class="inline-flex items-center justify-center rounded-full border border-white/15 bg-[#141416] px-5 py-3 text-[13px] font-medium tracking-tight text-white shadow-btn-bevel transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#222227] active:translate-y-0 active:scale-[0.98]">
+              View Projects
+            </a>
+            <a id="cta-contact-hero"
+               href="#contact"
+               class="inline-flex items-center justify-center rounded-full border border-white/15 bg-[#1d2026] px-5 py-3 text-[13px] font-medium tracking-tight text-white shadow-btn-bevel transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2b303a] active:translate-y-0 active:scale-[0.98]">
+              Contact Me
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Monochrome Editorial Portrait Hook with Soft Edge Blending -->
+        <div class="relative flex w-full flex-col items-center lg:col-span-5">
+          <div class="relative w-full max-w-[360px] overflow-hidden rounded-[18px] border border-white/60 bg-slate-200/60 shadow-inner">
+        <!-- Right Column: Glassmorphic Profile Badge Cutout (1000488796.png) -->
+        <div class="relative flex w-full flex-col items-center justify-center lg:col-span-5">
+          <div class="relative flex w-full max-w-[380px] items-center justify-center">
+            <!-- Subtle alabaster/champagne aura behind the cutout badge -->
+            <div aria-hidden="true"
+                 class="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-b from-[#faf6ee]/75 via-[#f3ede0]/45 to-transparent blur-2xl"></div>
+            <img id="hero-portrait-img"
+                 src="1000488796.png"
+                 onerror="this.onerror=null;this.src='https://placehold.co/720x880/f5f2eb/111827?text=Amanjot+Singh';"
+                 alt="Glassmorphic profile badge portrait of Amanjot Singh"
+                 class="badge-cutout-mask relative z-10 h-[360px] w-full object-contain object-center transition-transform duration-300 hover:scale-[1.015] sm:h-[420px]" />
+          </div>
+          <p class="editorial-muted mt-2 text-[11px] font-medium tracking-wide text-[#4b5563]">
+            Guhla Cheeka, Kaithal · Glassmorphic Badge
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects Section (Amanjot Singh) -->
+    <section id="work"
+             aria-label="Selected Projects"
+             class="editorial-canvas relative mt-10 overflow-hidden rounded-[28px] border border-white/75 p-4 shadow-xl sm:p-7 lg:p-9">
+      <!-- Outer Frosted-Glass Container -->
+      <div class="relative z-10 rounded-[20px] border border-white/80 bg-white/62 p-5 shadow-hero-glass backdrop-blur-xl sm:p-8 lg:p-10">
+
+        <!-- Section Header + Filter Pills -->
+        <div class="mb-7 flex flex-col gap-4 border-b border-slate-900/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4b5563]">
+              Amanjot Singh · Archive
+            </p>
+            <h2 class="font-display mt-1 text-3xl font-bold tracking-[-0.02em] text-[#111827] sm:text-4xl">
+              Selected Projects
+            </h2>
+          </div>
+
+          <!-- Compact Filter Bar -->
+          <div id="project-filter-bar"
+               role="tablist"
+               aria-label="Filter projects by category"
+               class="flex flex-wrap items-center gap-2">
+            <button type="button" role="tab" aria-selected="true" data-filter="All"
+                    class="project-filter-pill is-active cursor-pointer rounded-full border border-white/80 bg-white/70 px-3.5 py-1.5 text-[12.5px] font-medium text-[#1f2937] backdrop-blur-md transition-all duration-200 hover:bg-white">
+              All
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Web"
+                    class="project-filter-pill cursor-pointer rounded-full border border-white/80 bg-white/70 px-3.5 py-1.5 text-[12.5px] font-medium text-[#1f2937] backdrop-blur-md transition-all duration-200 hover:bg-white">
+              Web
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Android"
+                    class="project-filter-pill cursor-pointer rounded-full border border-white/80 bg-white/70 px-3.5 py-1.5 text-[12.5px] font-medium text-[#1f2937] backdrop-blur-md transition-all duration-200 hover:bg-white">
+              Android
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Games"
+                    class="project-filter-pill cursor-pointer rounded-full border border-white/80 bg-white/70 px-3.5 py-1.5 text-[12.5px] font-medium text-[#1f2937] backdrop-blur-md transition-all duration-200 hover:bg-white">
+              Games
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Tools"
+                    class="project-filter-pill cursor-pointer rounded-full border border-white/80 bg-white/70 px-3.5 py-1.5 text-[12.5px] font-medium text-[#1f2937] backdrop-blur-md transition-all duration-200 hover:bg-white">
+              Tools
+            </button>
+          </div>
+        </div>
+
+        <!-- 2-Column Responsive Project Grid -->
+        <div id="projects-grid"
+             class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        </div>
+
+        <!-- Centered Load More / Archive Status Control -->
+        <div class="mt-9 flex flex-col items-center justify-center gap-2">
+          <button id="load-more-projects"
+                  type="button"
+                  class="inline-flex cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#141416] px-6 py-2.5 text-[13.5px] font-medium text-white shadow-btn-bevel transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#232328] active:translate-y-0 active:scale-[0.98]">
+            Show Compact View (6)
+          </button>
+          <span id="projects-count-label" class="text-xs font-medium text-[#4b5563]"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Skills Bento Dashboard Section (Amanjot Singh) -->
+    <section id="about"
+             aria-label="About and Skills Bento Dashboard"
+             class="editorial-canvas relative mt-10 overflow-hidden rounded-[28px] border border-white/75 p-4 shadow-xl sm:p-7 lg:p-9">
+      <div class="relative z-10 rounded-[24px] border border-white/80 bg-white/55 p-5 shadow-hero-glass backdrop-blur-xl sm:p-7 lg:p-8">
+
+        <!-- Section Header -->
+        <div class="mb-6 flex flex-col gap-2 border-b border-slate-900/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4b5563]">
+              Spatial Telemetry · Capabilities
+            </p>
+            <h2 class="font-display mt-1 text-3xl font-bold tracking-[-0.02em] text-[#111827] sm:text-4xl">
+              About &amp; Skills
+            </h2>
+          </div>
+          <span id="bento-active-mode-badge"
+                class="inline-flex w-fit items-center gap-2 rounded-full border border-white/80 bg-[#141416] px-3.5 py-1 text-[11.5px] font-medium text-white shadow-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            Mode: Overview
+          </span>
+        </div>
+
+        <!-- Top Row: Bio Tile, Interactive Showcase Tile, Location/Sprint Status Tile -->
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+
+          <!-- Left Bio Tile -->
+          <article data-bento-domain="Web Android Games Tools"
+                   class="bento-tile flex flex-col justify-between rounded-[24px] border border-white/85 bg-white/70 p-5 shadow-lg backdrop-blur-xl transition-all duration-300 lg:col-span-4">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-full bg-[#141416]/8 px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#374151]">
+                  Profile
+                </span>
+                <a href="https://github.com/Amanjot882011/Portfolio-"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 rounded-full bg-[#141416] px-3 py-1 text-[11px] font-medium text-white transition-colors hover:bg-[#27272c]">
+                  <span>GitHub</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <h3 class="font-display mt-4 text-2xl font-bold tracking-tight text-[#111827]">
+                Hey, I&apos;m Amanjot Singh
+              </h3>
+              <p class="mt-2 text-[13.5px] leading-relaxed text-[#374151]">
+                Independent developer from Guhla Cheeka, Kaithal, Haryana, building practical web apps, Android experiences, developer tools, and games with a focus on clean UI and fast execution.
+              </p>
+
+              <!-- Focus Badges -->
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-full border border-slate-900/10 bg-white/85 px-2.5 py-1 text-[11px] font-medium text-[#111827]">Web</span>
+                <span class="rounded-full border border-slate-900/10 bg-white/85 px-2.5 py-1 text-[11px] font-medium text-[#111827]">Android</span>
+                <span class="rounded-full border border-slate-900/10 bg-white/85 px-2.5 py-1 text-[11px] font-medium text-[#111827]">Tools</span>
+                <span class="rounded-full border border-slate-900/10 bg-white/85 px-2.5 py-1 text-[11px] font-medium text-[#111827]">Games</span>
+              </div>
+            </div>
+
+            <!-- Overlapping Builds Avatar Stack (PV, PT, SO, DD) -->
+            <div class="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-4">
+              <div class="flex items-center">
+                <div class="flex -space-x-2.5">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#141416] text-[10px] font-semibold text-white">PV</span>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#334155] text-[10px] font-semibold text-white">PT</span>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#0f766e] text-[10px] font-semibold text-white">SO</span>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#3730a3] text-[10px] font-semibold text-white">DD</span>
+                </div>
+                <span class="ml-3 text-[12px] font-medium text-[#4b5563]">8 core builds</span>
+              </div>
+              <a href="https://github.com/Amanjot882011/Portfolio-"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="text-[12px] font-semibold text-[#111827] underline decoration-slate-900/30 underline-offset-4 hover:decoration-[#111827]">
+                Repos
+              </a>
+            </div>
+          </article>
+
+          <!-- Center Interactive Preview Tile -->
+          <article data-bento-domain="Web Games"
+                   class="bento-tile relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/25 bg-[#12151b] p-5 text-white shadow-xl backdrop-blur-xl transition-all duration-300 lg:col-span-5">
+            <div id="bento-showcase-bg"
+                 class="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#27272a] via-[#18181b] to-[#52525b] opacity-90 transition-all duration-500"></div>
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-1 text-[11px] font-medium backdrop-blur-md">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                <span>Live Repo</span>
+              </div>
+              <span id="bento-showcase-category" class="font-mono text-[11px] uppercase tracking-wider text-white/75">
+                Web / Showcase
+              </span>
+            </div>
+
+            <div class="relative z-10 my-6">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-white/60">Featured Build Feed</p>
+              <h3 id="bento-showcase-title" class="font-display mt-1 text-3xl font-bold tracking-tight">
+                Parvionis
+              </h3>
+              <p id="bento-showcase-desc" class="mt-1.5 text-[13px] text-white/80">
+                Editorial showcase built for fast asset streaming and crisp layout pacing.
+              </p>
+            </div>
+
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3.5">
+              <div class="flex items-center gap-1.5">
+                <button id="bento-prev-build"
+                        type="button"
+                        aria-label="Previous featured build"
+                        class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-xs font-semibold text-white transition hover:bg-white/20 active:scale-95">
+                  ←
+                </button>
+                <button id="bento-next-build"
+                        type="button"
+                        aria-label="Next featured build"
+                        class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-xs font-semibold text-white transition hover:bg-white/20 active:scale-95">
+                  →
+                </button>
+                <span id="bento-showcase-index" class="ml-1.5 font-mono text-[11px] text-white/70">1 / 4</span>
+              </div>
+              <a id="bento-showcase-link"
+                 href="https://github.com/Amanjot882011/Portfolio-"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="rounded-full bg-white px-3.5 py-1.5 text-[11.5px] font-semibold text-[#111827] transition hover:bg-slate-100">
+                Inspect Repo
+              </a>
+            </div>
+          </article>
+
+          <!-- Right Status Tile (Guhla Cheeka, Kaithal • IST + 4-day sprint strip) -->
+          <article data-bento-domain="Tools Android Web Games"
+                   class="bento-tile flex flex-col justify-between rounded-[24px] border border-white/85 bg-white/70 p-5 shadow-lg backdrop-blur-xl transition-all duration-300 lg:col-span-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4b5563]">Status</span>
+                <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[10.5px] font-semibold text-emerald-800">
+                  Shipping
+                </span>
+              </div>
+              <h3 class="mt-3 text-[16px] font-semibold text-[#111827]">Guhla Cheeka, Kaithal • IST</h3>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span id="bento-ist-clock" class="font-mono text-xl font-bold tracking-tight text-[#111827]">--:-- IST</span>
+                <span class="text-[12px] font-medium text-[#4b5563]">Haryana</span>
+              </div>
+            </div>
+
+            <!-- Compact 4-Day Sprint / Release Strip -->
+            <div class="mt-5 grid grid-cols-4 gap-1.5">
+              <div class="rounded-2xl border border-white/80 bg-[#141416] p-2 text-center text-white">
+                <div class="text-[10px] opacity-70">D1</div>
+                <div class="mt-0.5 text-[11px] font-semibold">UI</div>
+              </div>
+              <div class="rounded-2xl border border-slate-900/10 bg-white/85 p-2 text-center text-[#111827]">
+                <div class="text-[10px] text-[#6b7280]">D2</div>
+                <div class="mt-0.5 text-[11px] font-semibold">Sync</div>
+              </div>
+              <div class="rounded-2xl border border-slate-900/10 bg-white/85 p-2 text-center text-[#111827]">
+                <div class="text-[10px] text-[#6b7280]">D3</div>
+                <div class="mt-0.5 text-[11px] font-semibold">3D</div>
+              </div>
+              <div class="rounded-2xl border border-slate-900/10 bg-white/85 p-2 text-center text-[#111827]">
+                <div class="text-[10px] text-[#6b7280]">D4</div>
+                <div class="mt-0.5 text-[11px] font-semibold">QA</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom Grid: Gauge Tile, Stack Matrix Tiles, Hardware/Env Tile, Now Building Media Tile -->
+        <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
+
+          <!-- Dial / Gauge Tile -->
+          <article data-bento-domain="Web Android Games Tools"
+                   class="bento-tile flex flex-col justify-between rounded-[24px] border border-white/85 bg-white/70 p-5 shadow-lg backdrop-blur-xl transition-all duration-300 lg:col-span-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4b5563]">Ship Velocity</span>
+              <span id="bento-gauge-label" class="rounded-full bg-[#141416] px-2.5 py-0.5 text-[10.5px] font-medium text-white">
+                Full-Stack + Games
+              </span>
+            </div>
+
+            <div class="my-4 flex flex-col items-center justify-center">
+              <div id="bento-gauge-ring"
+                   class="flex h-28 w-28 items-center justify-center rounded-full p-2.5 transition-all duration-300"
+                   style="background: conic-gradient(#141416 0% 88%, rgba(148,163,184,0.25) 88% 100%);">
+                <div class="flex h-full w-full flex-col items-center justify-center rounded-full border border-white/80 bg-[#f8f9fb]/95">
+                  <span id="bento-gauge-score" class="font-mono text-xl font-bold text-[#111827]">88%</span>
+                  <span class="text-[10px] font-medium text-[#6b7280]">Cadence</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button"
+                      data-gauge-mode="balanced"
+                      class="bento-gauge-btn cursor-pointer rounded-xl bg-[#141416] px-2.5 py-1.5 text-[11px] font-medium text-white transition">
+                Balanced
+              </button>
+              <button type="button"
+                      data-gauge-mode="sprint"
+                      class="bento-gauge-btn cursor-pointer rounded-xl border border-slate-900/15 bg-white/80 px-2.5 py-1.5 text-[11px] font-medium text-[#111827] transition hover:bg-white">
+                Release Sprint
+              </button>
+            </div>
+          </article>
+
+          <!-- Stack Matrix Tiles (Web & UI, Android & Mobile, Game Engines) -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-5">
+            <!-- Web & UI -->
+            <article data-bento-domain="Web Tools"
+                     class="bento-tile flex flex-col justify-between rounded-[24px] border border-white/85 bg-white/70 p-4 shadow-lg backdrop-blur-xl transition-all duration-300">
+              <div>
+                <h4 class="text-[12px] font-semibold uppercase tracking-wider text-[#111827]">Web &amp; UI</h4>
+                <p class="mt-1 text-[11.5px] text-[#4b5563]">Glass tokens &amp; decks</p>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <button type="button" data-skill-pill="Tailwind CSS" class="bento-skill-pill cursor-pointer rounded-full border border-slate-900/10 bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#111827] transition hover:bg-[#141416] hover:text-white">Tailwind CSS</button>
+                <button type="button" data-skill-pill="TypeScript" class="bento-skill-pill cursor-pointer rounded-full border border-slate-900/10 bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#111827] transition hover:bg-[#141416] hover:text-white">TypeScript</button>
+                <button type="button" data-skill-pill="Canvas API" class="bento-skill-pill cursor-pointer rounded-full border border-slate-900/10 bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#111827] transition hover:bg-[#141416] hover:text-white">Canvas API</button>
+              </div>
+            </article>
+
+            <!-- Android & Media -->
+            <article data-bento-domain="Android Tools"
+                     class="bento-tile flex flex-col justify-between rounded-[24px] border border-white/85 bg-white/70 p-4 shadow-lg backdrop-blur-xl transition-all duration-300">
+              <div>
+                <h4 class="text-[12px] font-semibold uppercase tracking-wider text-[#111827]">Android &amp; Media</h4>
+                <p class="mt-1 text-[11.5px] text-[#4b5563]">Offline sync &amp; clips</p>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <button type="button" data-skill-pill="Firebase" class="bento-skill-pill cursor-pointer rounded-full border border-amber-500/40 bg-amber-50/95 px-2.5 py-1 text-[11px] font-semibold text-[#111827] transition hover:bg-[#141416] hover:text-white">Firebase</button>
+                <button type="button" data-skill-pill="FFmpeg" class="bento-skill-pill cursor-pointer rounded-full border border-sky-500/40 bg-sky-50/95 px-2.5 py-1 text-[11px] font-semibold text-[#111827] transition hover:bg-[#141416] hover:text-white">FFmpeg</button>
+                <button type="button" data-skill-pill="Kotlin" class="bento-skill-pill cursor-pointer rounded-full border border-slate-900/10 bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#111827] transition hover:bg-[#141416] hover:text-white">Kotlin</button>
+              </div>
+            </article>
+
+            <!-- Game Engines -->
+            <article data-bento-domain="Games"
+                     class="bento-tile flex flex-col justify-between rounded-[24px] border border-white/85 bg-white/70 p-4 shadow-lg backdrop-blur-xl transition-all duration-300">
+              <div>
+                <h4 class="text-[12px] font-semibold uppercase tracking-wider text-[#111827]">Game Engines</h4>
+                <p class="mt-1 text-[11.5px] text-[#4b5563]">3D arenas &amp; shaders</p>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <button type="button" data-skill-pill="Ursina Engine" class="bento-skill-pill cursor-pointer rounded-full border border-emerald-500/40 bg-emerald-50/95 px-2.5 py-1 text-[11px] font-semibold text-[#111827] transition hover:bg-[#141416] hover:text-white">Ursina Engine</button>
+                <button type="button" data-skill-pill="Python" class="bento-skill-pill cursor-pointer rounded-full border border-slate-900/10 bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#111827] transition hover:bg-[#141416] hover:text-white">Python</button>
+                <button type="button" data-skill-pill="GLSL" class="bento-skill-pill cursor-pointer rounded-full border border-slate-900/10 bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#111827] transition hover:bg-[#141416] hover:text-white">GLSL</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Hardware/Env Tile + Now Building Media Tile -->
+          <div class="flex flex-col gap-4 lg:col-span-4">
+            <!-- Hardware / Env Tile -->
+            <article data-bento-domain="Tools Android"
+                     class="bento-tile rounded-[24px] border border-white/85 bg-white/70 p-4 shadow-lg backdrop-blur-xl transition-all duration-300">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#4b5563]">Dev Environment</span>
+                <span class="font-mono text-[11px] text-emerald-700">IST Active</span>
+              </div>
+              <p class="mt-1.5 text-[12.5px] font-medium text-[#111827]">
+                Ursina 3D prototypes, Firebase offline sync, FFmpeg batch CLI, and GlassDock UI tokens.
+              </p>
+            </article>
+
+            <!-- Now Building Mini-Player Tile (DeckDamn <-> SyncVault Droid) -->
+            <article data-bento-domain="Tools Web Android"
+                     class="bento-tile flex flex-1 items-center justify-between gap-3 rounded-[24px] border border-white/20 bg-[#141416] p-4 text-white shadow-lg">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 text-[10.5px] uppercase tracking-wider text-white/60">
+                  <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400"></span>
+                  <span>Now Building</span>
+                </div>
+                <p id="now-building-title" class="mt-1 truncate text-[14px] font-semibold">
+                  DeckDamn · Live Canvas Export
+                </p>
+                <p id="now-building-sub" class="truncate text-[11.5px] text-white/70">
+                  Browser deck studio with snapshot sync
+                </p>
+              </div>
+              <div class="flex shrink-0 items-center gap-1.5">
+                <button id="now-building-toggle"
+                        type="button"
+                        aria-label="Switch active build note"
+                        class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-xs font-bold text-[#111827] transition hover:bg-slate-200 active:scale-95">
+                  ⇄
+                </button>
+                <a href="https://github.com/Amanjot882011/Portfolio-"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="rounded-full border border-white/20 px-3 py-1.5 text-[11px] font-medium text-white transition hover:bg-white/10">
+                  Inspect
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Bottom Dock Bar: Centered Floating Pill Switcher -->
+        <div class="mt-7 flex justify-center">
+          <nav id="bento-dock-bar"
+               aria-label="Skills Bento Dock Switcher"
+               class="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-white/85 bg-[#f8f9fb]/85 p-1.5 shadow-pill-surface backdrop-blur-xl">
+            <button type="button" data-dock-mode="Overview"
+                    class="bento-dock-btn project-filter-pill is-active cursor-pointer rounded-full px-4 py-1.5 text-[12.5px] font-medium text-[#1f2937] transition-all">
+              Overview
+            </button>
+            <button type="button" data-dock-mode="Web"
+                    class="bento-dock-btn project-filter-pill cursor-pointer rounded-full px-4 py-1.5 text-[12.5px] font-medium text-[#1f2937] transition-all">
+              Web
+            </button>
+            <button type="button" data-dock-mode="Android"
+                    class="bento-dock-btn project-filter-pill cursor-pointer rounded-full px-4 py-1.5 text-[12.5px] font-medium text-[#1f2937] transition-all">
+              Android
+            </button>
+            <button type="button" data-dock-mode="Games"
+                    class="bento-dock-btn project-filter-pill cursor-pointer rounded-full px-4 py-1.5 text-[12.5px] font-medium text-[#1f2937] transition-all">
+              Games
+            </button>
+            <button type="button" data-dock-mode="Tools"
+                    class="bento-dock-btn project-filter-pill cursor-pointer rounded-full px-4 py-1.5 text-[12.5px] font-medium text-[#1f2937] transition-all">
+              Tools
+            </button>
+          </nav>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact Section (Amanjot Singh · Iridescent Frosted Glass) -->
+    <section id="contact"
+             aria-label="Contact Amanjot Singh"
+             class="editorial-canvas relative mt-10 overflow-hidden rounded-[28px] border border-white/75 p-4 shadow-xl sm:p-7 lg:p-9">
+      <div class="iridescent-contact-frame relative z-10 rounded-[24px] border border-white/90 p-5 backdrop-blur-2xl sm:p-7 lg:p-8">
+
+        <!-- Top Bar Inside Panel -->
+        <div class="flex flex-col gap-4 border-b border-[#18181b]/10 pb-5 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#52525b]">
+              Direct Channels · Guhla Cheeka, Kaithal, IST
+            </p>
+            <h2 class="font-display mt-0.5 text-3xl font-bold tracking-[-0.02em] text-[#18181b] sm:text-4xl">
+              Get in Touch
+            </h2>
+          </div>
+
+          <!-- Quick Scope Pills -->
+          <div id="contact-scope-pills"
+               role="group"
+               aria-label="Quick inquiry scope"
+               class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-scope="Web"
+                    class="contact-scope-pill is-active cursor-pointer rounded-full border border-white/85 bg-white/75 px-3.5 py-1.5 text-[12px] font-medium text-[#18181b] transition-all hover:bg-white">
+              Web
+            </button>
+            <button type="button" data-scope="Android"
+                    class="contact-scope-pill cursor-pointer rounded-full border border-white/85 bg-white/75 px-3.5 py-1.5 text-[12px] font-medium text-[#18181b] transition-all hover:bg-white">
+              Android
+            </button>
+            <button type="button" data-scope="Games"
+                    class="contact-scope-pill cursor-pointer rounded-full border border-white/85 bg-white/75 px-3.5 py-1.5 text-[12px] font-medium text-[#18181b] transition-all hover:bg-white">
+              Games
+            </button>
+            <button type="button" data-scope="Tools"
+                    class="contact-scope-pill cursor-pointer rounded-full border border-white/85 bg-white/75 px-3.5 py-1.5 text-[12px] font-medium text-[#18181b] transition-all hover:bg-white">
+              Tools
+            </button>
+          </div>
+
+          <!-- Soft-Violet/Lavender-Tinted GitHub Pill -->
+          <a href="https://github.com/Amanjot882011/Portfolio-"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="inline-flex w-fit items-center gap-2 rounded-full border border-violet-300/75 bg-violet-100/85 px-4 py-2 text-[12.5px] font-semibold text-[#18181b] shadow-sm backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-violet-200/85 active:scale-95">
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- 2-Column Responsive Grid -->
+        <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+
+          <!-- Left Column: Iridescent Preview Tile + Recessed Action Tiles -->
+          <div class="flex flex-col justify-between gap-4 lg:col-span-5">
+            <div class="relative overflow-hidden rounded-[22px] border border-white/85 p-5 shadow-md"
+                 style="background: linear-gradient(145deg, rgba(237, 233, 254, 0.78) 0%, rgba(254, 249, 231, 0.72) 52%, rgba(224, 242, 254, 0.78) 100%);">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[11px] font-semibold text-[#18181b]">
+                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                  Available for Builds
+                </span>
+                <span id="contact-ist-badge" class="font-mono text-[11px] font-medium text-[#3f3f46]">
+                  IST · Haryana
+                </span>
+              </div>
+
+              <h3 class="font-display mt-4 text-2xl font-bold text-[#18181b]">
+                Amanjot Singh
+              </h3>
+              <p class="mt-1 text-[13px] leading-relaxed text-[#27272a]">
+                Guhla Cheeka, Kaithal, Haryana, India — web apps, Firebase-backed Android tools, Ursina 3D prototypes, and FFmpeg workflows.
+              </p>
+
+              <!-- One-Click Copyable Email / Handle Pill -->
+              <div class="mt-4 flex flex-wrap items-center gap-2">
+                <button id="contact-copy-email-pill"
+                        type="button"
+                        class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/90 bg-white/85 px-3.5 py-1.5 text-[12px] font-semibold text-[#18181b] shadow-sm transition hover:bg-white active:scale-95">
+                  <span>amanjotsingh201188@gmail.com</span>
+                  <span class="rounded-full bg-[#18181b]/10 px-2 py-0.5 text-[10px]">Copy</span>
+                </button>
+              </div>
+
+              <!-- Recessed Glass Search / Filter Topic Input -->
+              <div class="recessed-glass-slot mt-4 flex items-center gap-2.5 rounded-2xl border border-white/75 px-3.5 py-2.5">
+                <svg class="h-4 w-4 shrink-0 text-[#52525b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+                </svg>
+                <input id="contact-topic-search"
+                       type="text"
+                       placeholder="Filter topic (Ursina Engine, Firebase, FFmpeg, GlassDock Kit)"
+                       aria-label="Search or filter contact topic"
+                       class="w-full bg-transparent text-[12.5px] font-medium text-[#18181b] placeholder-[#52525b] focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- 3 Compact Recessed Glass Action Tiles -->
+            <div class="grid grid-cols-3 gap-3">
+              <a href="mailto:amanjotsingh201188@gmail.com"
+                 class="recessed-glass-slot flex flex-col items-center justify-center rounded-2xl border border-white/85 px-3 py-3.5 text-center text-[12.5px] font-semibold text-[#18181b] transition hover:-translate-y-0.5 hover:bg-white/85 active:scale-95">
+                <span>Email</span>
+                <span class="mt-0.5 text-[10px] font-normal text-[#52525b]">Direct mail</span>
+              </a>
+              <a href="https://github.com/Amanjot882011/Portfolio-"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="recessed-glass-slot flex flex-col items-center justify-center rounded-2xl border border-white/85 px-3 py-3.5 text-center text-[12.5px] font-semibold text-[#18181b] transition hover:-translate-y-0.5 hover:bg-white/85 active:scale-95">
+                <span>GitHub</span>
+                <span class="mt-0.5 text-[10px] font-normal text-[#52525b]">Repositories</span>
+              </a>
+              <button id="contact-copy-link-tile"
+                      type="button"
+                      class="recessed-glass-slot flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/85 px-3 py-3.5 text-center text-[12.5px] font-semibold text-[#18181b] transition hover:-translate-y-0.5 hover:bg-white/85 active:scale-95">
+                <span>Copy Link</span>
+                <span class="mt-0.5 text-[10px] font-normal text-[#52525b]">Portfolio URL</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Stacked Recessed Inputs, Topic Slots & Primary CTA -->
+          <form id="contact-inquiry-form"
+                class="flex flex-col justify-between gap-4 rounded-[22px] border border-white/85 bg-white/55 p-5 shadow-md backdrop-blur-xl lg:col-span-7">
+            <div class="space-y-3.5">
+              <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label for="contact-name" class="mb-1.5 block text-[11.5px] font-semibold uppercase tracking-wider text-[#3f3f46]">
+                    Name
+                  </label>
+                  <input id="contact-name"
+                         name="name"
+                         type="text"
+                         required
+                         value="Amanjot Singh"
+                         placeholder="Amanjot Singh"
+                         class="recessed-glass-slot w-full rounded-2xl border border-white/80 px-4 py-2.5 text-[13.5px] font-medium text-[#18181b] placeholder-[#71717a] focus:border-[#18181b]/40 focus:outline-none" />
+                </div>
+                <div>
+                  <label for="contact-email" class="mb-1.5 block text-[11.5px] font-semibold uppercase tracking-wider text-[#3f3f46]">
+                    Email
+                  </label>
+                  <input id="contact-email"
+                         name="email"
+                         type="email"
+                         required
+                         value="amanjotsingh201188@gmail.com"
+                         placeholder="amanjotsingh201188@gmail.com"
+                         class="recessed-glass-slot w-full rounded-2xl border border-white/80 px-4 py-2.5 text-[13.5px] font-medium text-[#18181b] placeholder-[#71717a] focus:border-[#18181b]/40 focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-brief" class="mb-1.5 block text-[11.5px] font-semibold uppercase tracking-wider text-[#3f3f46]">
+                  Project Brief
+                </label>
+                <textarea id="contact-brief"
+                          name="brief"
+                          rows="3"
+                          required
+                          placeholder="Interested in collaborating on a web or game prototype."
+                          class="recessed-glass-slot w-full rounded-2xl border border-white/80 px-4 py-2.5 text-[13.5px] font-medium text-[#18181b] placeholder-[#71717a] focus:border-[#18181b]/40 focus:outline-none">Interested in collaborating on a web or game prototype.</textarea>
+              </div>
+
+              <!-- Recessed Topic / Stack Selector Tiles -->
+              <div>
+                <span class="mb-1.5 block text-[11.5px] font-semibold uppercase tracking-wider text-[#3f3f46]">
+                  Stack &amp; Topic Slots
+                </span>
+                <div id="contact-topic-slots" class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <button type="button" data-topic="Ursina Engine"
+                          class="contact-topic-slot is-selected recessed-glass-slot cursor-pointer rounded-2xl border border-white/80 px-3 py-2 text-[12px] font-semibold text-[#18181b] transition hover:bg-white/85">
+                    Ursina Engine
+                  </button>
+                  <button type="button" data-topic="Firebase"
+                          class="contact-topic-slot recessed-glass-slot cursor-pointer rounded-2xl border border-white/80 px-3 py-2 text-[12px] font-semibold text-[#18181b] transition hover:bg-white/85">
+                    Firebase
+                  </button>
+                  <button type="button" data-topic="FFmpeg"
+                          class="contact-topic-slot recessed-glass-slot cursor-pointer rounded-2xl border border-white/80 px-3 py-2 text-[12px] font-semibold text-[#18181b] transition hover:bg-white/85">
+                    FFmpeg
+                  </button>
+                  <button type="button" data-topic="GlassDock Kit"
+                          class="contact-topic-slot recessed-glass-slot cursor-pointer rounded-2xl border border-white/80 px-3 py-2 text-[12px] font-semibold text-[#18181b] transition hover:bg-white/85">
+                    GlassDock Kit
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+              <p id="contact-form-status" class="text-[12.5px] font-medium text-[#3f3f46]" aria-live="polite">
+                Scope: <span id="contact-selected-scope" class="font-semibold text-[#18181b]">Web</span> · Topic: <span id="contact-selected-topic" class="font-semibold text-[#18181b]">Ursina Engine</span>
+              </p>
+              <button type="submit"
+                      class="inline-flex cursor-pointer items-center justify-center rounded-full border border-white/30 bg-gradient-to-b from-[#2b2738] to-[#141416] px-6 py-3 text-[13.5px] font-semibold text-white shadow-cta-matte transition-all duration-200 hover:-translate-y-0.5 hover:from-[#363147] hover:to-[#1b1b1f] active:translate-y-0 active:scale-[0.98]">
+                Prepare Mailto &amp; Confirm
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Glassmorphic Portfolio Footer (Amanjot Singh) -->
+    <footer aria-label="Portfolio Footer"
+            class="editorial-canvas relative mt-10 overflow-hidden rounded-[28px] border border-white/75 p-4 shadow-xl sm:p-6">
+      <div class="relative z-10 rounded-[24px] border border-amber-200/70 bg-[#f8f9fb]/82 px-5 py-5 shadow-pill-surface backdrop-blur-xl sm:px-7 sm:py-6">
+
+        <!-- Top Row -->
+        <div class="flex flex-col gap-4 border-b border-slate-900/10 pb-5 lg:flex-row lg:items-center lg:justify-between">
+          <!-- Left: Brand mark + Amanjot Singh + IST status -->
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] border border-white/90 bg-gradient-to-b from-white via-[#f3f4f6] to-[#e2e5ea] shadow-brand-bevel">
+              <svg class="h-3.5 w-3.5 text-[#141416]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="8" y="1.2" width="9.6" height="9.6" rx="2.4" transform="rotate(45 8 1.2)" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-[15px] font-semibold tracking-[-0.02em] text-[#111827]">
+                Amanjot Singh
+              </p>
+              <p class="text-[12px] text-[#4b5563]">
+                Guhla Cheeka, Kaithal, Haryana, India • IST
+              </p>
+            </div>
+          </div>
+
+          <!-- Center: Compact Navigation Links -->
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-5 text-[13.5px] font-medium text-[#4b5563]">
+            <a href="#editorial-hero-section" class="transition-colors hover:text-[#111827]">Hero</a>
+            <a href="#work" class="transition-colors hover:text-[#111827]">Projects</a>
+            <a href="#about" class="transition-colors hover:text-[#111827]">About</a>
+            <a href="#contact" class="transition-colors hover:text-[#111827]">Contact</a>
+          </nav>
+
+          <!-- Right: Pill Action Cluster -->
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://github.com/Amanjot882011/Portfolio-"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-white/80 px-4 py-2 text-[13px] font-medium text-[#111827] shadow-sm transition hover:bg-white">
+              <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#top"
+               class="inline-flex items-center justify-center rounded-full bg-[#141416] px-4 py-2 text-[13px] font-medium text-white shadow-cta-matte transition hover:bg-[#232328] active:scale-[0.97]">
+              Back to Top
+            </a>
+          </div>
+        </div>
+
+        <!-- Middle Strip: Builds & Core Tooling Chips -->
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]">Builds</span>
+          <a href="#work" class="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-[#1f2937] transition hover:bg-white">Parvionis</a>
+          <a href="#work" class="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-[#1f2937] transition hover:bg-white">Pocket Tank Showdown</a>
+          <a href="#work" class="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-[#1f2937] transition hover:bg-white">Shadow Ops</a>
+          <a href="#work" class="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-[#1f2937] transition hover:bg-white">DeckDamn</a>
+          <a href="#work" class="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-[#1f2937] transition hover:bg-white">FrameForge CLI</a>
+          <a href="#work" class="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-[#1f2937] transition hover:bg-white">SyncVault Droid</a>
+          <a href="#work" class="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-[#1f2937] transition hover:bg-white">OrbitArena 3D</a>
+          <a href="#work" class="rounded-full border border-white/80 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-[#1f2937] transition hover:bg-white">GlassDock Kit</a>
+          <span class="mx-1 hidden h-3.5 w-px bg-slate-900/15 sm:inline-block"></span>
+          <a href="#about" class="rounded-full border border-amber-300/60 bg-amber-50/80 px-3 py-1 text-[11.5px] font-medium text-[#18181b] transition hover:bg-amber-100/80">Ursina Engine</a>
+          <a href="#about" class="rounded-full border border-amber-300/60 bg-amber-50/80 px-3 py-1 text-[11.5px] font-medium text-[#18181b] transition hover:bg-amber-100/80">Firebase</a>
+          <a href="#about" class="rounded-full border border-amber-300/60 bg-amber-50/80 px-3 py-1 text-[11.5px] font-medium text-[#18181b] transition hover:bg-amber-100/80">FFmpeg</a>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="mt-5 flex flex-col gap-3 border-t border-slate-900/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-[12.5px] font-medium text-[#374151]">
+            © 2026 Amanjot Singh
+          </p>
+          <div class="flex items-center gap-2">
+            <a href="https://github.com/Amanjot882011/Portfolio-"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Amanjot Singh GitHub"
+               class="flex h-8 w-8 items-center justify-center rounded-full border border-white/80 bg-white/80 text-[#111827] transition hover:bg-white">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.95.68 1.92 0 1.38-.01 2.5-.01 2.84 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.23C22 6.58 17.52 2 12 2z" />
+              </svg>
+            </a>
+            <button id="footer-copy-email"
+                    type="button"
+                    aria-label="Copy email address"
+                    class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/80 bg-white/80 text-[#111827] transition hover:bg-white">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+            </button>
+            <button id="footer-info-toggle"
+                    type="button"
+                    aria-label="Portfolio build info"
+                    class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/80 bg-white/80 text-xs font-bold text-[#111827] transition hover:bg-white">
+              i
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        const EMAIL = 'amanjotsingh201188@gmail.com';
+        const GITHUB_URL = 'https://github.com/Amanjot882011/Portfolio-';
+
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconClose = document.getElementById('icon-close');
+        const toast = document.getElementById('toast-feedback');
+        const allLinks = document.querySelectorAll('[data-nav-link]');
+
+        let isDrawerOpen = false;
+        let toastTimeout = null;
+
+        /**
+         * Updates the mobile drawer open/closed state and ARIA attributes.
+         */
+        function setDrawerState(open) {
+          isDrawerOpen = Boolean(open);
+          if (!mobileDrawer || !toggleBtn) return;
+
+          toggleBtn.setAttribute('aria-expanded', String(isDrawerOpen));
+
+          if (isDrawerOpen) {
+            mobileDrawer.classList.remove('pointer-events-none', 'opacity-0', 'scale-95');
+            mobileDrawer.classList.add('pointer-events-auto', 'opacity-100', 'scale-100');
+            iconMenu?.classList.add('hidden');
+            iconClose?.classList.remove('hidden');
+          } else {
+            mobileDrawer.classList.add('pointer-events-none', 'opacity-0', 'scale-95');
+            mobileDrawer.classList.remove('pointer-events-auto', 'opacity-100', 'scale-100');
+            iconMenu?.classList.remove('hidden');
+            iconClose?.classList.add('hidden');
+          }
+        }
+
+        /**
+         * Displays a subtle non-blocking toast message.
+         */
+        function showToast(message) {
+          if (!toast) return;
+          toast.textContent = message;
+          toast.classList.remove('opacity-0', 'translate-y-4');
+          toast.classList.add('opacity-100', 'translate-y-0');
+
+          if (toastTimeout) clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            toast.classList.remove('opacity-100', 'translate-y-0');
+            toast.classList.add('opacity-0', 'translate-y-4');
+          }, 2600);
+        }
+
+        /**
+         * Copies text using execCommand fallback for iframe compatibility.
+         */
+        function copyTextFallback(text, successMsg) {
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(successMsg);
+          } catch (_) {
+            showToast(`Copied: ${text}`);
+          }
+        }
+
+        /**
+         * Marks the clicked navigation link as active and scrolls smoothly.
+         */
+        function setActiveLink(targetHref) {
+          allLinks.forEach((link) => {
+            const isMatch = link.getAttribute('href') === targetHref;
+            link.classList.toggle('text-[#111827]', isMatch);
+            link.classList.toggle('text-[#6b7280]', !isMatch);
+            if (isMatch) {
+              link.setAttribute('aria-current', 'page');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        }
+
+        toggleBtn?.addEventListener('click', (event) => {
+          event.stopPropagation();
+          setDrawerState(!isDrawerOpen);
+        });
+
+        allLinks.forEach((link) => {
+          link.addEventListener('click', (event) => {
+            const href = link.getAttribute('href');
+            if (!href || !href.startsWith('#')) return;
+            event.preventDefault();
+            setActiveLink(href);
+            setDrawerState(false);
+            document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        // Hero section theme toggle & email copy
+        const heroSection = document.getElementById('editorial-hero-section');
+        const heroThemeToggle = document.getElementById('hero-theme-toggle');
+        const heroCopyEmail = document.getElementById('hero-copy-email');
+        let heroDarkMode = false;
+
+        heroThemeToggle?.addEventListener('click', () => {
+          heroDarkMode = !heroDarkMode;
+          heroSection?.classList.toggle('editorial-hero-dark', heroDarkMode);
+          heroThemeToggle.setAttribute('aria-pressed', String(heroDarkMode));
+          showToast(heroDarkMode ? 'Hero switched to dark frosted glass.' : 'Hero switched to light frosted glass.');
+        });
+
+        heroCopyEmail?.addEventListener('click', () => {
+          copyTextFallback(EMAIL, `Copied ${EMAIL} to clipboard.`);
+        });
+
+        // Selected Projects Grid (8 exact Amanjot Singh builds; no Vhoqxeth or NEXUS-10)
+        const PROJECTS = [
+          {
+            title: 'Parvionis',
+            category: 'Web',
+            badge: 'Web / Showcase',
+            summary: 'Minimalist architectural web showcase engineered for fast asset streaming and crisp layout pacing.',
+            stack: ['TypeScript', 'Vite', 'CSS Grid'],
+            gradient: 'from-[#27272a] via-[#52525b] to-[#a1a1aa]',
+            accent: 'PRV-01',
+            repoUrl: GITHUB_URL
+          },
+          {
+            title: 'Pocket Tank Showdown',
+            category: 'Games',
+            badge: 'Games',
+            summary: 'Turn-based artillery duel featuring destructible terrain, wind physics, and local co-op.',
+            stack: ['Ursina Engine', 'Python', 'Physics'],
+            gradient: 'from-[#1f2937] via-[#475569] to-[#b45309]',
+            accent: 'PTS-02',
+            repoUrl: GITHUB_URL
+          },
+          {
+            title: 'Shadow Ops',
+            category: 'Games',
+            badge: 'Games',
+            summary: 'Stealth-tactical mission prototype with line-of-sight AI, shaders, and cloud saves.',
+            stack: ['Ursina Engine', 'Firebase', 'GLSL'],
+            gradient: 'from-[#0f172a] via-[#1e293b] to-[#0f766e]',
+            accent: 'SHD-03',
+            repoUrl: GITHUB_URL
+          },
+          {
+            title: 'DeckDamn',
+            category: 'Web',
+            badge: 'Web',
+            summary: 'Browser-native slide deck studio with keyboard navigation and instant canvas export.',
+            stack: ['TypeScript', 'Canvas API', 'Firebase'],
+            gradient: 'from-[#1e1b4b] via-[#3730a3] to-[#6366f1]',
+            accent: 'DCK-04',
+            repoUrl: GITHUB_URL
+          },
+          {
+            title: 'FrameForge CLI',
+            category: 'Tools',
+            badge: 'Tools',
+            summary: 'FFmpeg-powered batch media & clip workflow utility for deterministic transcoding.',
+            stack: ['FFmpeg', 'Python', 'CLI'],
+            gradient: 'from-[#292524] via-[#57534e] to-[#d97706]',
+            accent: 'FFC-05',
+            repoUrl: GITHUB_URL
+          },
+          {
+            title: 'SyncVault Droid',
+            category: 'Android',
+            badge: 'Android',
+            summary: 'Firebase-backed offline-first notes & state sync app built for resilient mobile workflows.',
+            stack: ['Firebase', 'Kotlin', 'Android'],
+            gradient: 'from-[#064e3b] via-[#047857] to-[#34d399]',
+            accent: 'SVD-06',
+            repoUrl: GITHUB_URL
+          },
+          {
+            title: 'OrbitArena 3D',
+            category: 'Games',
+            badge: 'Games',
+            summary: 'Ursina Engine arena prototype with responsive camera controls and spatial combat.',
+            stack: ['Ursina Engine', 'Python', 'Camera'],
+            gradient: 'from-[#0f172a] via-[#1d4ed8] to-[#38bdf8]',
+            accent: 'OA3-07',
+            repoUrl: GITHUB_URL
+          },
+          {
+            title: 'GlassDock Kit',
+            category: 'Tools',
+            badge: 'Tools',
+            summary: 'Reusable frosted UI components and layout tokens with tactile bevel shadows.',
+            stack: ['Tailwind CSS', 'HTML/CSS', 'Tokens'],
+            gradient: 'from-[#111827] via-[#334155] to-[#94a3b8]',
+            accent: 'GDK-08',
+            repoUrl: GITHUB_URL
+          }
+        ];
+
+        const projectsGrid = document.getElementById('projects-grid');
+        const filterBar = document.getElementById('project-filter-bar');
+        const loadMoreBtn = document.getElementById('load-more-projects');
+        const countLabel = document.getElementById('projects-count-label');
+
+        let activeFilter = 'All';
+        let showAllEight = true;
+
+        function renderProjects() {
+          if (!projectsGrid) return;
+          const basePool = showAllEight ? PROJECTS : PROJECTS.slice(0, 6);
+          const filtered = activeFilter === 'All'
+            ? basePool
+            : PROJECTS.filter((item) => item.category === activeFilter);
+
+          projectsGrid.innerHTML = filtered.map((project) => {
+            const stackPills = project.stack.map((tech) =>
+              `<span class="rounded-full border border-white/70 bg-white/75 px-2.5 py-0.5 text-[11px] font-medium text-[#1f2937]">${tech}</span>`
+            ).join('');
+
+            return `
+              <article class="group relative flex flex-col overflow-hidden rounded-[18px] border border-white/80 bg-white/55 shadow-md backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <!-- 16:10 Thumbnail Preview -->
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br ${project.gradient}">
+                  <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.65), transparent 55%), repeating-linear-gradient(135deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 14px);"></div>
+                  <div class="relative flex h-full flex-col justify-between p-4 text-white">
+                    <div class="flex items-center justify-between text-[11px] font-semibold tracking-wider uppercase opacity-90">
+                      <span class="rounded-full bg-black/35 px-2.5 py-1 backdrop-blur-sm">${project.badge}</span>
+                      <span class="font-mono text-[10px] opacity-80">${project.accent}</span>
+                    </div>
+                    <div class="flex items-end justify-between">
+                      <span class="font-display text-2xl font-bold tracking-tight drop-shadow-sm">${project.title}</span>
+                      <span class="h-2 w-2 rounded-full bg-white/85 shadow"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Frosted Caption Bar -->
+                <div class="flex flex-1 flex-col justify-between gap-3 border-t border-white/75 bg-white/72 p-4 backdrop-blur-xl sm:p-5">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-[16px] font-semibold tracking-[-0.015em] text-[#111827]">${project.title}</h3>
+                      <span class="text-[11px] font-medium text-[#6b7280]">${project.category}</span>
+                    </div>
+                    <p class="mt-1 line-clamp-1 text-[13px] text-[#4b5563]">${project.summary}</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="flex flex-wrap items-center gap-1.5">${stackPills}</div>
+                    <div class="flex items-center gap-2 text-[12px] font-medium">
+                      <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer"
+                         class="rounded-full bg-[#141416] px-3 py-1 text-white transition-colors hover:bg-[#27272c]">Repo ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          if (countLabel) {
+            countLabel.textContent = `Showing ${filtered.length} of ${PROJECTS.length} core builds`;
+          }
+
+          if (loadMoreBtn) {
+            loadMoreBtn.textContent = showAllEight ? 'Show Compact View (6)' : 'Show All 8 Builds';
+          }
+        }
+
+        filterBar?.addEventListener('click', (event) => {
+          const pill = event.target.closest('.project-filter-pill');
+          if (!pill) return;
+          activeFilter = pill.getAttribute('data-filter') || 'All';
+          filterBar.querySelectorAll('.project-filter-pill').forEach((btn) => {
+            const isSelected = btn === pill;
+            btn.classList.toggle('is-active', isSelected);
+            btn.setAttribute('aria-selected', String(isSelected));
+          });
+          renderProjects();
+        });
+
+        loadMoreBtn?.addEventListener('click', () => {
+          showAllEight = !showAllEight;
+          if (activeFilter !== 'All') {
+            activeFilter = 'All';
+            filterBar?.querySelectorAll('.project-filter-pill').forEach((btn) => {
+              const isAll = btn.getAttribute('data-filter') === 'All';
+              btn.classList.toggle('is-active', isAll);
+              btn.setAttribute('aria-selected', String(isAll));
+            });
+          }
+          renderProjects();
+          showToast(showAllEight ? 'Showing all 8 Amanjot Singh builds.' : 'Showing compact 6-card view.');
+        });
+
+        renderProjects();
+
+        // About & Skills Bento Dashboard interactivity
+        const featuredBuilds = [
+          {
+            title: 'Parvionis',
+            category: 'Web / Showcase',
+            desc: 'Editorial showcase built for fast asset streaming and crisp layout pacing.',
+            gradient: 'from-[#27272a] via-[#18181b] to-[#52525b]'
+          },
+          {
+            title: 'Pocket Tank Showdown',
+            category: 'Games · Ursina',
+            desc: 'Turn-based artillery duel with destructible terrain, wind physics, and local co-op.',
+            gradient: 'from-[#1f2937] via-[#111827] to-[#9a3412]'
+          },
+          {
+            title: 'Shadow Ops',
+            category: 'Games · Firebase',
+            desc: 'Stealth-tactical mission prototype with line-of-sight AI, shaders, and cloud saves.',
+            gradient: 'from-[#0f172a] via-[#134e4a] to-[#0f766e]'
+          },
+          {
+            title: 'OrbitArena 3D',
+            category: 'Games · Ursina',
+            desc: 'Ursina Engine arena prototype with responsive camera controls and spatial combat.',
+            gradient: 'from-[#0f172a] via-[#1e3a8a] to-[#0284c7]'
+          }
+        ];
+
+        let showcaseIdx = 0;
+        const showcaseTitle = document.getElementById('bento-showcase-title');
+        const showcaseCategory = document.getElementById('bento-showcase-category');
+        const showcaseDesc = document.getElementById('bento-showcase-desc');
+        const showcaseIndex = document.getElementById('bento-showcase-index');
+        const showcaseBg = document.getElementById('bento-showcase-bg');
+        const prevBuildBtn = document.getElementById('bento-prev-build');
+        const nextBuildBtn = document.getElementById('bento-next-build');
+
+        function updateShowcase() {
+          const item = featuredBuilds[showcaseIdx];
+          if (!item) return;
+          if (showcaseTitle) showcaseTitle.textContent = item.title;
+          if (showcaseCategory) showcaseCategory.textContent = item.category;
+          if (showcaseDesc) showcaseDesc.textContent = item.desc;
+          if (showcaseIndex) showcaseIndex.textContent = `${showcaseIdx + 1} / ${featuredBuilds.length}`;
+          if (showcaseBg) {
+            showcaseBg.className = `pointer-events-none absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-90 transition-all duration-500`;
+          }
+        }
+
+        prevBuildBtn?.addEventListener('click', () => {
+          showcaseIdx = (showcaseIdx - 1 + featuredBuilds.length) % featuredBuilds.length;
+          updateShowcase();
+        });
+
+        nextBuildBtn?.addEventListener('click', () => {
+          showcaseIdx = (showcaseIdx + 1) % featuredBuilds.length;
+          updateShowcase();
+        });
+
+        // Live IST clock for Guhla Cheeka, Kaithal
+        const istClockEl = document.getElementById('bento-ist-clock');
+        function updateIstClock() {
+          if (!istClockEl) return;
+          try {
+            const now = new Date();
+            const formatted = new Intl.DateTimeFormat('en-IN', {
+              timeZone: 'Asia/Kolkata',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: true
+            }).format(now);
+            istClockEl.textContent = `${formatted} IST`;
+          } catch (_) {
+            istClockEl.textContent = 'IST Active';
+          }
+        }
+        updateIstClock();
+        setInterval(updateIstClock, 30000);
+
+        // Gauge mode toggle
+        const gaugeRing = document.getElementById('bento-gauge-ring');
+        const gaugeScore = document.getElementById('bento-gauge-score');
+        const gaugeLabel = document.getElementById('bento-gauge-label');
+        document.querySelectorAll('.bento-gauge-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-gauge-mode');
+            const isSprint = mode === 'sprint';
+            const pct = isSprint ? 96 : 88;
+            if (gaugeScore) gaugeScore.textContent = `${pct}%`;
+            if (gaugeLabel) gaugeLabel.textContent = isSprint ? 'Release Sprint' : 'Full-Stack + Games';
+            if (gaugeRing) {
+              gaugeRing.style.background = `conic-gradient(#141416 0% ${pct}%, rgba(148,163,184,0.25) ${pct}% 100%)`;
+            }
+            document.querySelectorAll('.bento-gauge-btn').forEach((b) => {
+              const active = b === btn;
+              b.className = active
+                ? 'bento-gauge-btn cursor-pointer rounded-xl bg-[#141416] px-2.5 py-1.5 text-[11px] font-medium text-white transition'
+                : 'bento-gauge-btn cursor-pointer rounded-xl border border-slate-900/15 bg-white/80 px-2.5 py-1.5 text-[11px] font-medium text-[#111827] transition hover:bg-white';
+            });
+          });
+        });
+
+        // Interactive skill pills
+        document.querySelectorAll('.bento-skill-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            const skill = pill.getAttribute('data-skill-pill') || 'Skill';
+            showToast(`${skill} — active in Amanjot Singh's build stack.`);
+          });
+        });
+
+        // Now Building mini-player toggle (DeckDamn <-> SyncVault Droid)
+        const nowTitle = document.getElementById('now-building-title');
+        const nowSub = document.getElementById('now-building-sub');
+        const nowToggle = document.getElementById('now-building-toggle');
+        let buildingAlt = false;
+        nowToggle?.addEventListener('click', () => {
+          buildingAlt = !buildingAlt;
+          if (buildingAlt) {
+            if (nowTitle) nowTitle.textContent = 'SyncVault Droid · Offline State Sync';
+            if (nowSub) nowSub.textContent = 'Firebase-backed notes & resilient queue';
+            showToast('Active build note: SyncVault Droid');
+          } else {
+            if (nowTitle) nowTitle.textContent = 'DeckDamn · Live Canvas Export';
+            if (nowSub) nowSub.textContent = 'Browser deck studio with snapshot sync';
+            showToast('Active build note: DeckDamn');
+          }
+        });
+
+        // Bottom Dock switcher highlighting matching Bento tiles
+        const dockBar = document.getElementById('bento-dock-bar');
+        const modeBadge = document.getElementById('bento-active-mode-badge');
+        const bentoTiles = document.querySelectorAll('.bento-tile');
+
+        dockBar?.addEventListener('click', (event) => {
+          const btn = event.target.closest('.bento-dock-btn');
+          if (!btn) return;
+          const mode = btn.getAttribute('data-dock-mode') || 'Overview';
+
+          dockBar.querySelectorAll('.bento-dock-btn').forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+          });
+
+          if (modeBadge) {
+            modeBadge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Mode: ${mode}`;
+          }
+
+          bentoTiles.forEach((tile) => {
+            if (mode === 'Overview') {
+              tile.classList.remove('opacity-40', 'scale-[0.98]');
+              return;
+            }
+            const domains = (tile.getAttribute('data-bento-domain') || '').split(/\s+/);
+            const match = domains.includes(mode);
+            tile.classList.toggle('opacity-40', !match);
+            tile.classList.toggle('scale-[0.98]', !match);
+          });
+        });
+
+        // Contact section scope, topic slots, copy helpers & mailto confirmation
+        const scopeBar = document.getElementById('contact-scope-pills');
+        const topicSlots = document.getElementById('contact-topic-slots');
+        const topicSearch = document.getElementById('contact-topic-search');
+        const selectedScopeEl = document.getElementById('contact-selected-scope');
+        const selectedTopicEl = document.getElementById('contact-selected-topic');
+        const contactForm = document.getElementById('contact-inquiry-form');
+        const contactStatusEl = document.getElementById('contact-form-status');
+        const copyEmailPill = document.getElementById('contact-copy-email-pill');
+        const copyLinkTile = document.getElementById('contact-copy-link-tile');
+        const footerCopyEmail = document.getElementById('footer-copy-email');
+        const footerInfoToggle = document.getElementById('footer-info-toggle');
+
+        let activeScope = 'Web';
+        let activeTopic = 'Ursina Engine';
+
+        scopeBar?.addEventListener('click', (event) => {
+          const pill = event.target.closest('.contact-scope-pill');
+          if (!pill) return;
+          activeScope = pill.getAttribute('data-scope') || 'Web';
+          scopeBar.querySelectorAll('.contact-scope-pill').forEach((btn) => {
+            btn.classList.toggle('is-active', btn === pill);
+          });
+          if (selectedScopeEl) selectedScopeEl.textContent = activeScope;
+        });
+
+        topicSlots?.addEventListener('click', (event) => {
+          const slot = event.target.closest('.contact-topic-slot');
+          if (!slot) return;
+          activeTopic = slot.getAttribute('data-topic') || 'Ursina Engine';
+          topicSlots.querySelectorAll('.contact-topic-slot').forEach((btn) => {
+            btn.classList.toggle('is-selected', btn === slot);
+          });
+          if (selectedTopicEl) selectedTopicEl.textContent = activeTopic;
+        });
+
+        topicSearch?.addEventListener('input', () => {
+          const q = topicSearch.value.trim().toLowerCase();
+          topicSlots?.querySelectorAll('.contact-topic-slot').forEach((btn) => {
+            const label = (btn.getAttribute('data-topic') || '').toLowerCase();
+            const visible = !q || label.includes(q);
+            btn.classList.toggle('opacity-35', !visible);
+          });
+        });
+
+        copyEmailPill?.addEventListener('click', () => {
+          copyTextFallback(EMAIL, `Copied ${EMAIL} to clipboard.`);
+        });
+
+        copyLinkTile?.addEventListener('click', () => {
+          copyTextFallback(window.location.href, 'Copied portfolio link to clipboard.');
+        });
+
+        footerCopyEmail?.addEventListener('click', () => {
+          copyTextFallback(EMAIL, `Copied ${EMAIL}.`);
+        });
+
+        footerInfoToggle?.addEventListener('click', () => {
+          showToast('Amanjot Singh · Guhla Cheeka, Kaithal, Haryana (IST)');
+        });
+
+        contactForm?.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const nameVal = (document.getElementById('contact-name')?.value || 'Amanjot Singh').trim();
+          const emailVal = (document.getElementById('contact-email')?.value || EMAIL).trim();
+          const briefVal = (document.getElementById('contact-brief')?.value || '').trim();
+
+          const subject = encodeURIComponent(`Portfolio Inquiry (${activeScope} · ${activeTopic}) from ${nameVal}`);
+          const body = encodeURIComponent(`Name: ${nameVal}\nEmail: ${emailVal}\nScope: ${activeScope}\nTopic: ${activeTopic}\n\n${briefVal}`);
+          const mailtoHref = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+
+          if (contactStatusEl) {
+            contactStatusEl.innerHTML = `<span class="font-semibold text-emerald-800">Confirmed (${activeScope} · ${activeTopic})</span> — <a href="${mailtoHref}" class="font-semibold text-[#18181b] underline underline-offset-4">Open mailto:${EMAIL}</a>`;
+          }
+          showToast(`Prepared mailto for ${activeScope} / ${activeTopic}.`);
+        });
+
+        window.addEventListener('scroll', () => {
+          const offset = Math.min(Math.max(window.scrollY * 0.08, 0), 28);
+          document.documentElement.style.setProperty('--canvas-parallax', `${offset.toFixed(1)}px`);
+        }, { passive: true });
+
+        // Close mobile drawer when clicking outside
+        document.addEventListener('click', (event) => {
+          if (isDrawerOpen && mobileDrawer && !mobileDrawer.contains(event.target) && !toggleBtn?.contains(event.target)) {
+            setDrawerState(false);
+          }
+        });
+
+        // Close mobile drawer on Escape key
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && isDrawerOpen) {
+            setDrawerState(false);
+            toggleBtn?.focus();
+          }
+        });
+      } catch (err) {
+        console.error('Portfolio initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
