@@ -124,8 +124,9 @@
       color: rgba(248, 250, 252, 0.55);
     }
 
-    /* Project filter pill active state */
-    .project-filter-pill.is-active {
+    /* Shared filter pill active state (Projects, Dock, Games & Movies) */
+    .project-filter-pill.is-active,
+    .gm-filter-pill.is-active {
       background-color: #141416;
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.22);
@@ -190,7 +191,7 @@
       </a>
 
       <!-- Center: Navigation links (Desktop) -->
-      <ul class="hidden items-center gap-7 md:flex lg:gap-9">
+      <ul class="hidden items-center gap-5 md:flex lg:gap-7">
         <li>
           <a href="#editorial-hero-section"
              data-nav-link
@@ -203,6 +204,13 @@
              data-nav-link
              class="nav-link relative rounded-full px-1 py-1 text-[14px] font-medium text-[#6b7280] transition-colors duration-200 hover:text-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141416]/25">
             Projects
+          </a>
+        </li>
+        <li>
+          <a href="#games-movies"
+             data-nav-link
+             class="nav-link relative whitespace-nowrap rounded-full px-1 py-1 text-[14px] font-medium text-[#6b7280] transition-colors duration-200 hover:text-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141416]/25">
+            Games &amp; Movies
           </a>
         </li>
         <li>
@@ -286,6 +294,14 @@
                class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium text-[#6b7280] transition-colors hover:bg-white/75 hover:text-[#111827]">
               <span>Contact</span>
               <span class="text-xs text-[#9ca3af]">04</span>
+            </a>
+          </li>
+          <li>
+            <a href="#games-movies"
+               data-nav-link
+               class="mobile-nav-link flex items-center justify-between rounded-2xl px-4 py-3 text-[15px] font-medium text-[#6b7280] transition-colors hover:bg-white/75 hover:text-[#111827]">
+              <span>Games &amp; Movies</span>
+              <span class="text-xs text-[#9ca3af]">05</span>
             </a>
           </li>
         </ul>
@@ -409,9 +425,6 @@
           </div>
         </div>
 
-        <!-- Right Column: Monochrome Editorial Portrait Hook with Soft Edge Blending -->
-        <div class="relative flex w-full flex-col items-center lg:col-span-5">
-          <div class="relative w-full max-w-[360px] overflow-hidden rounded-[18px] border border-white/60 bg-slate-200/60 shadow-inner">
         <!-- Right Column: Glassmorphic Profile Badge Cutout (1000488796.png) -->
         <div class="relative flex w-full flex-col items-center justify-center lg:col-span-5">
           <div class="relative flex w-full max-w-[380px] items-center justify-center">
@@ -490,6 +503,103 @@
             Show Compact View (6)
           </button>
           <span id="projects-count-label" class="text-xs font-medium text-[#4b5563]"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games & Movies Section (Amanjot Singh) -->
+    <section id="games-movies"
+             aria-label="Games and Movies"
+             class="editorial-canvas relative mt-10 overflow-hidden rounded-[28px] border border-white/75 p-4 shadow-xl sm:p-7 lg:p-9">
+      <!-- Outer Frosted-Glass Container -->
+      <div class="relative z-10 rounded-[20px] border border-white/80 bg-white/62 p-5 shadow-hero-glass backdrop-blur-xl sm:p-8 lg:p-10">
+
+        <!-- Section Header + Filter Pills -->
+        <div class="mb-7 flex flex-col gap-4 border-b border-slate-900/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4b5563]">
+              Entertainment · Play &amp; Watch
+            </p>
+            <h2 class="font-display mt-1 text-3xl font-bold tracking-[-0.02em] text-[#111827] sm:text-4xl">
+              Games &amp; Movies
+            </h2>
+          </div>
+
+          <!-- Subtle Filter Pills -->
+          <div id="gm-filter-bar"
+               role="tablist"
+               aria-label="Filter games and movies"
+               class="flex flex-wrap items-center gap-2">
+            <button type="button" role="tab" aria-selected="true" data-gm-filter="All"
+                    class="gm-filter-pill is-active cursor-pointer rounded-full border border-white/80 bg-white/70 px-3.5 py-1.5 text-[12.5px] font-medium text-[#1f2937] backdrop-blur-md transition-all duration-200 hover:bg-white">
+              All
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gm-filter="Games"
+                    class="gm-filter-pill cursor-pointer rounded-full border border-white/80 bg-white/70 px-3.5 py-1.5 text-[12.5px] font-medium text-[#1f2937] backdrop-blur-md transition-all duration-200 hover:bg-white">
+              Games
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-gm-filter="Movies"
+                    class="gm-filter-pill cursor-pointer rounded-full border border-white/80 bg-white/70 px-3.5 py-1.5 text-[12.5px] font-medium text-[#1f2937] backdrop-blur-md transition-all duration-200 hover:bg-white">
+              Movies
+            </button>
+          </div>
+        </div>
+
+        <!-- Games & Movies Grid -->
+        <div id="gm-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Featured Card: Play GTA 5 -->
+          <article data-gm-category="Games"
+                   class="gm-card group relative flex flex-col overflow-hidden rounded-[18px] border border-white/80 bg-white/55 shadow-md backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <!-- 16:10 Dark Gradient Thumbnail Preview -->
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1f2937] to-[#b45309]">
+              <div class="absolute inset-0 opacity-30"
+                   style="background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.65), transparent 55%), repeating-linear-gradient(135deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 14px);"></div>
+              <div class="relative flex h-full flex-col justify-between p-4 text-white">
+                <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider opacity-95">
+                  <span class="rounded-full bg-black/40 px-2.5 py-1 backdrop-blur-sm">Featured Game</span>
+                  <span class="font-mono text-[10px] opacity-85">GTA-05</span>
+                </div>
+                <div class="flex items-end justify-between">
+                  <span class="font-display text-3xl font-bold tracking-tight drop-shadow-sm">Play GTA 5</span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-300 shadow"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Frosted Caption Bar -->
+            <div class="flex flex-1 flex-col justify-between gap-4 border-t border-white/75 bg-white/72 p-4 backdrop-blur-xl sm:p-5">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-[17px] font-semibold tracking-[-0.015em] text-[#111827]">Play GTA 5</h3>
+                  <span class="text-[11px] font-medium text-[#6b7280]">Games</span>
+                </div>
+                <p class="mt-1.5 text-[13px] leading-relaxed text-[#4b5563]">
+                  Jump straight into Los Santos directly from your browser. Click Play to launch playgta5.com in a new tab.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="rounded-full border border-white/70 bg-white/75 px-2.5 py-0.5 text-[11px] font-medium text-[#1f2937]">Action</span>
+                  <span class="rounded-full border border-white/70 bg-white/75 px-2.5 py-0.5 text-[11px] font-medium text-[#1f2937]">Open World</span>
+                </div>
+                <a href="https://playgta5.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[#141416] px-6 py-2 text-[13.5px] font-semibold text-white shadow-btn-bevel transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#232328] active:translate-y-0 active:scale-[0.98]">
+                  <span>Play</span>
+                  <span aria-hidden="true" class="text-xs opacity-85">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty State for Movies filter -->
+        <div id="gm-empty-state"
+             class="mt-2 hidden rounded-[18px] border border-dashed border-slate-900/20 bg-white/45 p-8 text-center backdrop-blur-md">
+          <p class="font-display text-2xl font-bold text-[#111827]">Movies Coming Soon</p>
+          <p class="mt-1 text-[13px] text-[#4b5563]">Curated movie picks and watchlists will be added here shortly.</p>
         </div>
       </div>
     </section>
@@ -1056,6 +1166,7 @@
           <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-5 text-[13.5px] font-medium text-[#4b5563]">
             <a href="#editorial-hero-section" class="transition-colors hover:text-[#111827]">Hero</a>
             <a href="#work" class="transition-colors hover:text-[#111827]">Projects</a>
+            <a href="#games-movies" class="transition-colors hover:text-[#111827]">Games &amp; Movies</a>
             <a href="#about" class="transition-colors hover:text-[#111827]">About</a>
             <a href="#contact" class="transition-colors hover:text-[#111827]">Contact</a>
           </nav>
@@ -1252,7 +1363,7 @@
           copyTextFallback(EMAIL, `Copied ${EMAIL} to clipboard.`);
         });
 
-        // Selected Projects Grid (8 exact Amanjot Singh builds; no Vhoqxeth or NEXUS-10)
+        // Selected Projects Grid (8 exact Amanjot Singh builds)
         const PROJECTS = [
           {
             title: 'Parvionis',
@@ -1431,6 +1542,33 @@
         });
 
         renderProjects();
+
+        // Games & Movies filter logic
+        const gmFilterBar = document.getElementById('gm-filter-bar');
+        const gmCards = document.querySelectorAll('.gm-card');
+        const gmEmptyState = document.getElementById('gm-empty-state');
+
+        gmFilterBar?.addEventListener('click', (event) => {
+          const pill = event.target.closest('.gm-filter-pill');
+          if (!pill) return;
+          const filter = pill.getAttribute('data-gm-filter') || 'All';
+
+          gmFilterBar.querySelectorAll('.gm-filter-pill').forEach((btn) => {
+            const isSelected = btn === pill;
+            btn.classList.toggle('is-active', isSelected);
+            btn.setAttribute('aria-selected', String(isSelected));
+          });
+
+          let visibleCount = 0;
+          gmCards.forEach((card) => {
+            const cat = card.getAttribute('data-gm-category');
+            const show = filter === 'All' || cat === filter;
+            card.classList.toggle('hidden', !show);
+            if (show) visibleCount += 1;
+          });
+
+          gmEmptyState?.classList.toggle('hidden', visibleCount > 0);
+        });
 
         // About & Skills Bento Dashboard interactivity
         const featuredBuilds = [
